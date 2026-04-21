@@ -3,6 +3,7 @@ import cors from 'cors'
 import dotenv from 'dotenv'
 import connectDB from './config/db.js'
 dotenv.config()
+import authRoutes from './router/authRoutes.js'
 
 const app = express()
 app.use(cors())
@@ -10,6 +11,8 @@ app.use(express.json())
 connectDB() 
 const port = process.env.PORT || 3000
 
-app.listen=()=>{
-    console.log(`app listening on ${process.env.PORT}`)
-}
+app.use('/api/v1/user',authRoutes)
+
+app.listen(port, () => {
+    console.log(`App listening on port ${port}`);
+});
