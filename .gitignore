@@ -1,0 +1,29 @@
+# Node dependencies
+node_modules/
+
+# Environment variables (VERY IMPORTANT - never push)
+.env
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Temporary files
+tmp/
+temp/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Build (if you transpile)
+dist/
+build/
+
+# Optional uploads (if you store images locally)
+uploads/
