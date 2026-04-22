@@ -39,3 +39,34 @@ export const signupUser=async(req,res)=>{
         })
     }
 }
+
+export const loginController=async()=>{
+    const {email,password}=req.body;
+    if(!email || !password){
+        return res.status(400).json({
+            success:false,
+            message:'all fields are required'
+        })
+    }
+    const existingUser = await User.findOne({email})
+    if(!user){
+       return res.status(401).json({
+            message:'user is not registered'
+        })  
+    }
+    const isMatch = await bcrypt.compare(password,existingUser.password)
+    if(!isMatch){
+        return res.status(401).json({
+            message:'password didnot match'
+        })  
+    }
+    const user=user.create({
+        name,
+        password
+    })
+return res.status(200).json({
+            message:'login successfully',
+            user
+        })  
+    
+}
