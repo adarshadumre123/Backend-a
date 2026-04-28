@@ -97,12 +97,12 @@ export const loginController = async (req, res) => {
             });
         }
 
-        // Create token (you forgot this in login)
-        const token = jwt.sign(
-            { userId: existingUser._id },
-            process.env.JWT_SECRET,
-            { expiresIn: '1d' }
-        );
+        // // Create token (you forgot this in login)
+        // const token = jwt.sign(
+        //     { userId: existingUser._id },
+        //     process.env.JWT_SECRET,
+        //     { expiresIn: '1d' }
+        // );
 
         // Remove password
         existingUser.password = undefined;
@@ -111,7 +111,7 @@ export const loginController = async (req, res) => {
             success: true,
             message: 'Login successful',
             user: existingUser,
-            token
+            // token
         });
 
     } catch (error) {
